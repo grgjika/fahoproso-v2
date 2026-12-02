@@ -335,7 +335,7 @@ export default function Navbar({ locale = "en" }: NavbarProps) {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-3 whitespace-nowrap text-[15px] lg:flex xl:gap-7 xl:text-base">
+        <div className="hidden items-center gap-3 whitespace-nowrap text-sm lg:flex xl:gap-6 xl:text-[15px]">
           {mainNavigation.map((item) => (
             <Link
               key={item.name}
@@ -445,7 +445,9 @@ export default function Navbar({ locale = "en" }: NavbarProps) {
 
           {/* Language Selector */}
           <div
-            className="relative"
+            className={`relative transition-opacity duration-500 ${
+              hideLogo ? "invisible opacity-0" : "visible opacity-100"
+            }`}
             onMouseEnter={() => setShowLanguage(true)}
             onMouseLeave={() => setShowLanguage(false)}
           >
@@ -457,7 +459,7 @@ export default function Navbar({ locale = "en" }: NavbarProps) {
               aria-expanded={showLanguage}
               aria-haspopup="true"
               aria-label="Choose language"
-              className="flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2.5 font-semibold text-slate-700 transition hover:border-[#C9A227] hover:text-[#C9A227]"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold text-slate-700 transition hover:border-[#C9A227] hover:text-[#C9A227]"
             >
               <Globe2 className="h-4 w-4" />
 
@@ -503,7 +505,9 @@ export default function Navbar({ locale = "en" }: NavbarProps) {
           {/* Contact */}
           <Link
             href={`${localePrefix}/contact`}
-            className="rounded-xl bg-[#C9A227] px-3 py-3 font-semibold text-[#14213D] transition hover:bg-[#b89220] hover:shadow-lg xl:px-5"
+            className={`rounded-lg bg-[#C9A227] px-3 py-2 text-sm font-semibold text-[#14213D] transition hover:bg-[#b89220] hover:shadow-lg xl:px-4 ${
+              hideLogo ? "invisible opacity-0" : "visible opacity-100"
+            }`}
           >
             {text.contactUs}
           </Link>
@@ -512,11 +516,13 @@ export default function Navbar({ locale = "en" }: NavbarProps) {
           <a
             href="tel:+16162754443"
             aria-label={`${text.callUs} (616) 275-4443`}
-            className="flex h-11 items-center justify-center gap-2 rounded-full border border-slate-300 px-3 text-slate-700 transition hover:border-[#C9A227] hover:bg-[#C9A227] hover:text-white xl:px-4"
+            className={`flex h-9 items-center justify-center gap-2 rounded-full border border-slate-300 px-3 text-slate-700 transition hover:border-[#C9A227] hover:bg-[#C9A227] hover:text-white xl:px-3.5 ${
+              hideLogo ? "invisible opacity-0" : "visible opacity-100"
+            }`}
           >
-            <Phone className="h-5 w-5" />
+            <Phone className="h-4 w-4" />
             <span
-              className={`hidden text-sm font-semibold ${
+              className={`hidden text-[13px] font-semibold ${
                 locale === "en" ? "xl:inline" : "2xl:inline"
               }`}
             >
