@@ -2,6 +2,8 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import BibleBanner from "@/components/BibleBanner";
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { FaFacebookF, FaStar } from "react-icons/fa";
@@ -165,6 +167,9 @@ export const content = {
 
 export default function Footer({ locale = "en" }: FooterProps) {
   const text = content[locale];
+  const pathname = usePathname();
+  // The Resources page and the Free Bible page already show this invitation themselves
+  const hideBible = /^(\/(es|el|sq))?\/(resources|free-bible)\/?$/.test(pathname);
 
   const [showPhone, setShowPhone] = useState(false);
 
@@ -187,6 +192,7 @@ export default function Footer({ locale = "en" }: FooterProps) {
     <>
     <SiteFinder locale={locale} />
     <footer className="border-t border-slate-200 bg-neutral-200 text-slate-700">
+      {!hideBible && <BibleBanner locale={locale} />}
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1.2fr_1.3fr] lg:gap-10">
 
         {/* Company */}

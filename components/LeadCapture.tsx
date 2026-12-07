@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { CheckCircle2, Phone, X } from "lucide-react";
+import { CheckCircle2, Home, Phone, X } from "lucide-react";
 
 type Locale = "en" | "es" | "el" | "sq";
 
@@ -46,6 +46,7 @@ const OPTIONS: Option[] = [
 
 const copy = {
   en: {
+    welcome: "Welcome to FAHOPROSO",
     labels: {
       asis: "Sell my house as-is, fast",
       inherited: "Inherited or probate property",
@@ -85,6 +86,7 @@ const copy = {
     close: "Close",
   },
   es: {
+    welcome: "Bienvenido a FAHOPROSO",
     labels: {
       asis: "Vender mi casa tal como está, rápido",
       inherited: "Propiedad heredada o en sucesión",
@@ -124,6 +126,7 @@ const copy = {
     close: "Cerrar",
   },
   el: {
+    welcome: "Καλώς ήρθατε στη FAHOPROSO",
     labels: {
       asis: "Να πουλήσω το σπίτι μου ως έχει, γρήγορα",
       inherited: "Κληρονομημένο ακίνητο",
@@ -163,6 +166,7 @@ const copy = {
     close: "Κλείσιμο",
   },
   sq: {
+    welcome: "Mirë se vini në FAHOPROSO",
     labels: {
       asis: "Të shes shtëpinë ashtu siç është, shpejt",
       inherited: "Pronë e trashëguar",
@@ -208,6 +212,19 @@ function localeOf(pathname: string): Locale {
   return (m ? m[1] : "en") as Locale;
 }
 
+function Head({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
+  return (
+    <div className="pr-8">
+      <span className="warm-badge">
+        <Home className="h-6 w-6" />
+      </span>
+      <p className="mt-4 text-xs font-bold uppercase tracking-[0.22em] text-[#9c7a12]">{eyebrow}</p>
+      <h2 className="mt-1 text-2xl font-bold leading-tight text-[#14213D]">{title}</h2>
+      <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
+    </div>
+  );
+}
+
 const store = {
   get(kind: "session" | "local", key: string) {
     try {
@@ -247,7 +264,7 @@ export default function LeadCapture() {
   const locale = localeOf(pathname);
   const t = copy[locale];
   const prefix = locale === "en" ? "" : `/${locale}`;
-  const onContact = /^(\/(es|el|sq))?\/contact\/?$/.test(pathname);
+  const onContact = /^(\/(es|el|sq))?\/(contact|free-bible)\/?$/.test(pathname);
 
   const [stage, setStage] = useState<Stage>("none");
   const [picked, setPicked] = useState<string[]>([]);
@@ -310,7 +327,7 @@ export default function LeadCapture() {
       const total = Number(store.get("session", "fh_lead_seconds") || 0) + 10;
       store.set("session", "fh_lead_seconds", String(total));
       if (total >= LONG_VISIT_MINUTES * 60 && stageRef.current === "none" && !anotherDialogOpen()) {
-        const onContactNow = /^(\/(es|el|sq))?\/contact\/?$/.test(window.location.pathname);
+        const onContactNow = /^(\/(es|el|sq))?\/(contact|free-bible)\/?$/.test(window.location.pathname);
         if (onContactNow) return;
         store.set("session", "fh_lead_long", "1");
         setStage("long");
@@ -414,11 +431,11 @@ export default function LeadCapture() {
   if (stage === "none") return null;
 
   const field =
-    "mt-1 w-full rounded-lg border border-slate-500 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-500";
+    "warm-input mt-1 w-full px-3 py-2.5 text-slate-900 placeholder:text-slate-400";
 
   return (
     <div
-      className="fixed inset-0 z-[3050] flex overflow-y-auto bg-slate-950/70 px-4 py-6 backdrop-blur-sm"
+      className="fixed inset-0 z-[3050] flex overflow-y-auto bg-[#3a2c12]/35 px-4 py-6 backdrop-blur-[3px]"
       onClick={() => close(stage === "pick")}
     >
       <div
@@ -426,26 +443,25 @@ export default function LeadCapture() {
         aria-modal="true"
         aria-label={stage === "pick" ? t.title : stage === "follow" ? t.followTitle : t.longTitle}
         onClick={(e) => e.stopPropagation()}
-        className="relative m-auto w-full max-w-lg rounded-3xl bg-[#14213D] p-6 text-white shadow-2xl ring-2 ring-[#C9A227] sm:p-8"
+        className="warm-card relative m-auto w-full max-w-lg p-6 text-[#14213D] sm:p-8"
       >
         <button
           type="button"
           onClick={() => close(stage === "pick")}
           aria-label={t.close}
-          className="absolute right-3 top-3 rounded-full p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 rounded-full bg-white p-2 text-slate-500 shadow-md transition hover:-translate-y-0.5 hover:text-[#14213D]"
         >
           <X className="h-5 w-5" />
         </button>
 
         {done ? (
           <div className="py-8 text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-[#E5C766]" />
-            <p className="mt-4 text-xl font-bold">{t.thanks}</p>
+            <span className="warm-badge mx-auto h-16 w-16"><CheckCircle2 className="h-9 w-9" /></span>
+            <p className="mt-5 text-xl font-bold">{t.thanks}</p>
           </div>
         ) : stage === "pick" ? (
           <>
-            <h2 className="pr-8 text-2xl font-bold">{t.title}</h2>
-            <p className="mt-1 text-sm text-slate-300">{t.intro}</p>
+            <Head eyebrow={t.welcome} title={t.title} text={t.intro} />
 
             <div className="mt-5 grid gap-2 sm:grid-cols-2" role="group" aria-label={t.title}>
               {OPTIONS.map((o) => {
@@ -456,11 +472,7 @@ export default function LeadCapture() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggle(o.id)}
-                    className={`rounded-xl border-2 px-4 py-3 text-left text-sm font-semibold transition ${
-                      on
-                        ? "border-[#E5C766] bg-[#E5C766] text-[#14213D]"
-                        : "border-white/25 bg-white/5 text-white hover:border-[#E5C766]"
-                    }`}
+                    className="warm-opt px-4 py-3 text-left text-sm font-semibold"
                   >
                     {on ? "✓ " : ""}
                     {t.labels[o.id as keyof typeof t.labels]}
@@ -483,7 +495,7 @@ export default function LeadCapture() {
             />
 
             {error && (
-              <p role="alert" className="mt-3 text-sm text-[#E5C766]">
+              <p role="alert" className="mt-3 text-sm font-medium text-red-700">
                 {error}
               </p>
             )}
@@ -492,14 +504,14 @@ export default function LeadCapture() {
               <button
                 type="button"
                 onClick={showMe}
-                className="flex-1 rounded-lg bg-[#C9A227] px-4 py-3 font-bold text-[#14213D] transition hover:bg-[#E5C766]"
+                className="warm-btn flex-1 px-4 py-3"
               >
                 {t.show}
               </button>
               <button
                 type="button"
                 onClick={() => close(true)}
-                className="px-3 py-3 text-sm font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline"
+                className="px-3 py-3 text-sm font-medium text-slate-600 underline-offset-4 hover:text-[#14213D] hover:underline"
               >
                 {t.notNow}
               </button>
@@ -507,22 +519,21 @@ export default function LeadCapture() {
           </>
         ) : (
           <form onSubmit={(e) => submit(e, stage)} noValidate>
-            <h2 className="pr-8 text-2xl font-bold">
-              {stage === "follow" ? t.followTitle : t.longTitle}
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-300">
-              {stage === "follow" ? t.followText : t.longText}
-            </p>
+            <Head
+              eyebrow={t.welcome}
+              title={stage === "follow" ? t.followTitle : t.longTitle}
+              text={stage === "follow" ? t.followText : t.longText}
+            />
 
             {stage === "long" && (
               <>
                 <a
                   href={PHONE_TEL}
-                  className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#C9A227] px-4 py-3 text-lg font-bold text-[#14213D] transition hover:bg-[#E5C766]"
+                  className="warm-btn mt-5 flex items-center justify-center gap-2 px-4 py-3 text-lg"
                 >
                   <Phone className="h-5 w-5" /> {t.callUs} {PHONE_TEXT}
                 </a>
-                <p className="mt-4 text-sm text-slate-300">{t.orLeave}</p>
+                <p className="mt-4 text-sm text-slate-600">{t.orLeave}</p>
               </>
             )}
 
@@ -553,12 +564,12 @@ export default function LeadCapture() {
             )}
 
             {error && (
-              <p role="alert" className="mt-3 text-sm text-[#E5C766]">
+              <p role="alert" className="mt-3 text-sm font-medium text-red-700">
                 {error}
               </p>
             )}
             {failed && (
-              <p role="alert" className="mt-3 text-sm text-[#E5C766]">
+              <p role="alert" className="mt-3 text-sm font-medium text-red-700">
                 {t.error}{" "}
                 <a href={PHONE_TEL} className="font-bold underline">
                   {PHONE_TEXT}
@@ -570,22 +581,22 @@ export default function LeadCapture() {
               <button
                 type="submit"
                 disabled={busy}
-                className="flex-1 rounded-lg bg-[#C9A227] px-4 py-3 font-bold text-[#14213D] transition hover:bg-[#E5C766] disabled:opacity-60"
+                className="warm-btn flex-1 px-4 py-3"
               >
                 {busy ? t.sending : stage === "follow" ? t.send : t.callBack}
               </button>
               <button
                 type="button"
                 onClick={() => close(false)}
-                className="px-3 py-3 text-sm font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline"
+                className="px-3 py-3 text-sm font-medium text-slate-600 underline-offset-4 hover:text-[#14213D] hover:underline"
               >
                 {t.noThanks}
               </button>
             </div>
 
-            <p className="mt-4 text-xs leading-5 text-slate-400">
+            <p className="mt-4 text-xs leading-5 text-slate-500">
               {t.privacy}{" "}
-              <a href="/privacy" className="underline hover:text-white">
+              <a href="/privacy" className="underline hover:text-[#14213D]">
                 {t.privacyLink}
               </a>
             </p>

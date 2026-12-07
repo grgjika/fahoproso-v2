@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Building2, Home, MapPin } from "lucide-react";
+import BibleBanner from "@/components/BibleBanner";
 
 type Locale = "es" | "el" | "sq";
 
@@ -143,6 +144,8 @@ export default function ResourcesHub({ locale }: { locale: Locale }) {
           })}
         </div>
       </section>
+
+      <BibleBanner locale={locale} variant="section" />
     </>
   );
 }

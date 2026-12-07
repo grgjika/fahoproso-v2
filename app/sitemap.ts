@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/sell-my-house-troy",
 
     // Company / Legal
+    "/free-bible",
     "/privacy",
     "/terms",
   ];
@@ -58,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects",
     "/faq",
     "/contact",
+    "/free-bible",
     "/resources",
     "/resources/homeowner-guides",
     "/resources/residential-investments",
