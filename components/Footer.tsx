@@ -206,7 +206,7 @@ export default function Footer({ locale = "en" }: FooterProps) {
             className="mb-6 inline-block"
           >
             <Image
-              src="/images/logo-transparent.png"
+              src="/images/logo-we-buy-houses.png"
               alt="FAHOPROSO"
               width={250}
               height={70}
