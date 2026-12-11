@@ -85,8 +85,8 @@ export default function Hero({ locale = "en" }: HeroProps) {
         />
         <div className="hero-logo-wrap">
           <Image
-            src="/images/logo-transparent.png"
-            alt="FAHOPROSO Real Estate"
+            src="/images/logo-we-buy-houses.png"
+            alt="FAHOPROSO - We Buy Houses in Michigan"
             width={620}
             height={413}
             priority

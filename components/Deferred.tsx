@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 const ExitIntentPopup = dynamic(() => import("@/components/ExitIntentPopup"), { ssr: false });
 const Tilt3D = dynamic(() => import("@/components/Tilt3D"), { ssr: false });
 const LanguageBanner = dynamic(() => import("@/components/LanguageBanner"), { ssr: false });
+const LeadCapture = dynamic(() => import("@/components/LeadCapture"), { ssr: false });
 
 export default function Deferred() {
   const [ready, setReady] = useState(false);
@@ -31,6 +32,7 @@ export default function Deferred() {
       <ExitIntentPopup />
       <Tilt3D />
       <LanguageBanner />
+      <LeadCapture />
     </>
   );
 }

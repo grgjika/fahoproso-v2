@@ -390,3 +390,119 @@ a.exit-cta:active {
   outline: 3px solid #c9a227;
   outline-offset: 2px;
 }
+
+/* ---------- Warm, raised ("3D") pop-up windows ---------- */
+@keyframes warm-pop {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(14deg) translateY(30px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0) translateY(0) scale(1);
+  }
+}
+
+.warm-card {
+  background: linear-gradient(160deg, #ffffff 0%, #fffaf0 55%, #fdf1d2 100%);
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: 28px;
+  box-shadow:
+    0 2px 0 rgb(255 255 255 / 0.95) inset,
+    0 -6px 0 rgb(240 224 170 / 0.55) inset,
+    0 44px 70px -30px rgb(20 33 61 / 0.5),
+    0 20px 34px -20px rgb(201 162 39 / 0.6),
+    0 0 0 1px rgb(201 162 39 / 0.28);
+  animation: warm-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.warm-badge {
+  display: flex;
+  height: 3.25rem;
+  width: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #14213d;
+  background: radial-gradient(circle at 30% 25%, #fff6c9 0%, #efd377 42%, #c9a227 100%);
+  box-shadow:
+    0 4px 0 #8f6f0f,
+    0 12px 18px -8px rgb(143 111 15 / 0.65),
+    0 2px 0 rgb(255 255 255 / 0.7) inset;
+}
+
+.warm-opt {
+  background: linear-gradient(#ffffff, #fffaf0);
+  border: 2px solid #eadfc0;
+  border-radius: 14px;
+  color: #14213d;
+  box-shadow: 0 4px 0 #e2d4a8, 0 10px 14px -10px rgb(20 33 61 / 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.warm-opt:hover {
+  transform: translateY(-2px);
+  border-color: #c9a227;
+  box-shadow: 0 6px 0 #e2d4a8, 0 14px 16px -10px rgb(20 33 61 / 0.45);
+}
+
+.warm-opt[aria-pressed="true"] {
+  background: linear-gradient(#f6dd85, #dcb43d);
+  border-color: #b8901f;
+  box-shadow: 0 4px 0 #8f6f0f, 0 10px 14px -8px rgb(143 111 15 / 0.65);
+}
+
+.warm-opt:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #8f6f0f;
+}
+
+.warm-btn {
+  background: linear-gradient(#f4d96f, #d1a62c);
+  border-radius: 14px;
+  color: #14213d;
+  font-weight: 800;
+  box-shadow:
+    0 5px 0 #8f6f0f,
+    0 14px 18px -8px rgb(143 111 15 / 0.7),
+    0 2px 0 rgb(255 255 255 / 0.55) inset;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.warm-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.warm-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #8f6f0f, 0 4px 8px -4px rgb(143 111 15 / 0.7);
+}
+
+.warm-btn:disabled {
+  opacity: 0.65;
+}
+
+.warm-input {
+  background: #fffdf7;
+  border: 2px solid #eadfc0;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 5px rgb(20 33 61 / 0.08);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.warm-input:focus {
+  outline: none;
+  border-color: #c9a227;
+  box-shadow: inset 0 2px 5px rgb(20 33 61 / 0.08), 0 0 0 4px rgb(201 162 39 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-card {
+    animation: none;
+  }
+  .warm-opt,
+  .warm-btn {
+    transition: none;
+  }
+}

@@ -4,6 +4,7 @@ import { BookOpen, Home, Building2, MapPinned, ArrowRight } from "lucide-react";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BibleBanner from "@/components/BibleBanner";
 import ScrollToTop from "@/components/ScrollToTop";
 
 export const metadata: Metadata = {
@@ -317,6 +318,7 @@ export default function ResourcesPage() {
 
   </div>
 </section>
+      <BibleBanner variant="section" />
       </main>
 
       <Footer />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import IntroVideo from "@/components/IntroVideo";
 import CTA from "@/components/CTA";
 import HomeSections from "@/components/HomeSections";
 import Footer from "@/components/Footer";
@@ -31,6 +32,7 @@ export default function GreekHome() {
       <Navbar locale="el" />
       <main id="main">
       <Hero locale="el" />
+      <IntroVideo locale="el" />
       <HomeSections locale="el" />
       <CTA locale="el" />
       </main>

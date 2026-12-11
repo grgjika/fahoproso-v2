@@ -159,34 +159,34 @@ export default function FeedbackModal({
 
   return (
     <div
-      className="fixed inset-0 z-[3100] flex overflow-y-auto bg-slate-950/70 px-4 py-6 backdrop-blur-sm"
+      className="fixed inset-0 z-[3100] flex overflow-y-auto bg-[#3a2c12]/35 px-4 py-6 backdrop-blur-[3px]"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={text.title}
-        className="relative m-auto w-full max-w-md rounded-3xl bg-[#14213D] p-6 text-white shadow-2xl ring-2 ring-[#C9A227] sm:p-8"
+        className="warm-card relative m-auto w-full max-w-md p-6 text-[#14213D] sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={text.close}
-          className="absolute right-3 top-3 rounded-full p-2 text-slate-300 transition hover:bg-white/10 hover:text-white"
+          className="absolute right-3 top-3 rounded-full bg-white p-2 text-slate-500 shadow-md transition hover:-translate-y-0.5 hover:text-[#14213D]"
         >
           <X className="h-5 w-5" />
         </button>
 
         {state === "done" ? (
           <div className="py-8 text-center">
-            <CheckCircle2 className="mx-auto h-12 w-12 text-[#E5C766]" />
+            <span className="warm-badge mx-auto h-16 w-16"><CheckCircle2 className="h-9 w-9" /></span>
             <p className="mt-4 text-xl font-bold">{text.thanks}</p>
           </div>
         ) : (
           <>
-            <h2 className="pr-8 text-xl font-bold sm:text-2xl">{text.title}</h2>
-            <p className="mt-1 text-sm text-slate-300">{text.intro}</p>
+            <h2 className="pr-8 text-xl font-bold text-[#14213D] sm:text-2xl">{text.title}</h2>
+            <p className="mt-1 text-sm text-slate-600">{text.intro}</p>
 
             <p className="mt-5 font-semibold">{text.rating}</p>
             <div className="mt-2 flex items-center gap-1" role="radiogroup" aria-label={text.rating}>
@@ -202,12 +202,12 @@ export default function FeedbackModal({
                 >
                   <Star
                     className={`h-9 w-9 ${
-                      n <= rating ? "fill-[#E5C766] text-[#E5C766]" : "text-slate-500"
+                      n <= rating ? "fill-[#E0B93A] text-[#C9A227] drop-shadow-sm" : "text-slate-500"
                     }`}
                   />
                 </button>
               ))}
-              <span className="ml-2 text-sm text-slate-300">
+              <span className="ml-2 text-sm text-slate-600">
                 {rating ? text.stars[rating - 1] : ""}
               </span>
             </div>
@@ -219,7 +219,7 @@ export default function FeedbackModal({
               id="fb-how"
               value={how}
               onChange={(e) => setHow(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-slate-500 bg-white px-3 py-2 text-slate-900"
+              className="warm-input mt-2 w-full px-3 py-2.5 text-slate-900"
             >
               <option value="">—</option>
               {text.howOptions.map((o) => (
@@ -239,11 +239,11 @@ export default function FeedbackModal({
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
               placeholder={text.placeholder}
-              className="mt-2 w-full rounded-lg border border-slate-500 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-500"
+              className="warm-input mt-2 w-full px-3 py-2.5 text-slate-900 placeholder:text-slate-400"
             />
 
             {state === "error" && (
-              <p role="alert" className="mt-3 text-sm text-[#E5C766]">
+              <p role="alert" className="mt-3 text-sm font-medium text-red-700">
                 {text.error}
               </p>
             )}
@@ -253,14 +253,14 @@ export default function FeedbackModal({
                 type="button"
                 onClick={submit}
                 disabled={state === "sending"}
-                className="flex-1 rounded-lg bg-[#C9A227] px-4 py-3 font-bold text-[#14213D] transition hover:bg-[#E5C766] disabled:opacity-60"
+                className="warm-btn flex-1 px-4 py-3"
               >
                 {state === "sending" ? text.sending : text.send}
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="px-3 py-3 text-sm font-medium text-slate-300 underline-offset-4 hover:text-white hover:underline"
+                className="px-3 py-3 text-sm font-medium text-slate-600 underline-offset-4 hover:text-[#14213D] hover:underline"
               >
                 {text.skip}
               </button>
