@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import IntroVideo from "@/components/IntroVideo";
 import CTA from "@/components/CTA";
 import HomeSections from "@/components/HomeSections";
 import Footer from "@/components/Footer";
@@ -25,6 +26,7 @@ export default function Home() {
       <Navbar />
       <main id="main">
       <Hero />
+      <IntroVideo />
       <HomeSections />
       <CTA />
       </main>
