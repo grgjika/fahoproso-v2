@@ -507,48 +507,62 @@ a.exit-cta:active {
   }
 }
 
-/* ---------- Soft sky-blue page colors (less white as you scroll) ---------- */
+/* ---------- Corporate palette: soft warm white 60% / navy 30% / orange 10% ---------- */
 :root {
-  --sky-a: linear-gradient(180deg, #e6eef6 0%, #d6e3ef 100%);
-  --sky-b: linear-gradient(180deg, #d5e3f0 0%, #c4d5e6 100%);
-  --sky-c: linear-gradient(180deg, #c3d4e6 0%, #b0c4da 100%);
-  --steel: linear-gradient(160deg, #35506f 0%, #5a7694 100%);
+  --cream: #f8f7f4;
+  --greige: #e9e6df;
+  --navy: #14213d;
+  --cta: #f28c28;
+  --cta-hover: #e07a14;
 }
 
 body {
-  background: #dce7f2;
+  background: var(--cream);
 }
 
-section.bg-white {
-  background-image: var(--sky-a);
+section.bg-white,
+section.bg-\[\#FFF9EC\] {
+  background-color: var(--cream);
 }
 
 section.bg-slate-50,
 section.bg-stone-200,
-section.bg-blue-50\/40,
 section[class*="bg-blue-50"],
-section.bg-\[\#F5F5F0\] {
-  background-image: var(--sky-b);
-}
-
+section.bg-\[\#F5F5F0\],
 section.bg-slate-100 {
-  background-image: var(--sky-c);
-}
-
-/* dark navy sections become soft steel blue */
-section.bg-\[\#0e1a33\],
-section.bg-\[\#14213D\] {
-  background-image: var(--steel);
-}
-
-main > section[class*="bg-[#14213D]"]:first-child {
-  background-color: #3a5576;
-  background-image:
-    radial-gradient(ellipse 60% 120% at 85% 0%, rgb(255 255 255 / 0.22), transparent 60%),
-    radial-gradient(ellipse 50% 100% at 0% 100%, rgb(201 162 39 / 0.2), transparent 65%),
-    linear-gradient(135deg, #3a5576 0%, #6a86a5 100%);
+  background-color: var(--greige);
 }
 
 footer.bg-neutral-200 {
-  background-image: linear-gradient(180deg, #b6c8dc 0%, #a2b6cd 100%);
+  background-color: var(--greige);
+}
+
+/* orange call-to-action buttons (replaces the old gold fill, text stays navy) */
+.bg-\[\#C9A227\] {
+  background-color: var(--cta);
+}
+a.bg-\[\#C9A227\]:hover,
+button.bg-\[\#C9A227\]:hover,
+.hover\:bg-\[\#b89220\]:hover,
+.hover\:bg-\[\#b8901f\]:hover {
+  background-color: var(--cta-hover);
+}
+
+/* gold text on navy sections becomes the same orange as the buttons */
+section.bg-\[\#14213D\] .text-\[\#C9A227\],
+section.bg-\[\#0e1a33\] .text-\[\#C9A227\] {
+  color: var(--cta);
+}
+
+/* small gold labels on the light sections: darker gold so they stay readable */
+.text-\[\#C9A227\] {
+  color: #7d6209;
+}
+section.bg-\[\#14213D\] .text-\[\#C9A227\],
+section.bg-\[\#0e1a33\] .text-\[\#C9A227\] {
+  color: var(--cta);
+}
+section[class*="bg-slate-"] .text-blue-600,
+section.bg-slate-100 .text-blue-600 {
+  color: #1d4ed8;
 }
