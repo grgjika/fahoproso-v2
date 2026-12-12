@@ -66,7 +66,7 @@ export default function FreeBible({ locale = "en" }: { locale?: BibleLocale }) {
   return (
     <>
       {/* Mission */}
-      <section className="bg-gradient-to-b from-[#fff1cf] via-[#fff8e8] to-white pb-16 pt-14">
+      <section className="bg-white pb-16 pt-14">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <span className="warm-badge mx-auto h-16 w-16">
             <Heart className="h-8 w-8" />
@@ -119,7 +119,7 @@ export default function FreeBible({ locale = "en" }: { locale?: BibleLocale }) {
       </section>
 
       {/* Request form */}
-      <section id="request" className="scroll-mt-28 bg-gradient-to-b from-white to-[#fff6df] py-16">
+      <section id="request" className="scroll-mt-28 bg-slate-50 py-16">
         <div className="mx-auto max-w-3xl px-6">
           <div className="warm-card p-6 sm:p-10">
             <h2 className="text-3xl font-bold text-[#14213D]">{c.formTitle}</h2>

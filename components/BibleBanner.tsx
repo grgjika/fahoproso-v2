@@ -18,7 +18,7 @@ export default function BibleBanner({
 
   if (variant === "section") {
     return (
-      <section className="bg-gradient-to-b from-white to-[#fff6df] py-20">
+      <section className="bg-white py-20">
         <div className="mx-auto max-w-4xl px-6">
           <div className="warm-card px-8 py-12 text-center sm:px-14">
             <span className="warm-badge mx-auto h-16 w-16">
@@ -41,7 +41,7 @@ export default function BibleBanner({
   }
 
   return (
-    <div className="bg-gradient-to-r from-[#fff6df] via-white to-[#fff6df] px-6 py-6">
+    <div className="bg-[#e3ecf5] px-6 py-6">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
         <div className="flex items-center gap-4">
           <span className="warm-badge shrink-0">

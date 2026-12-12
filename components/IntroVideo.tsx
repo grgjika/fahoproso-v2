@@ -88,7 +88,7 @@ export default function IntroVideo({ locale = "en" }: { locale?: Locale }) {
       : null;
 
   return (
-    <section className="bg-gradient-to-b from-[#fff6df] to-white py-16">
+    <section className="bg-white py-16">
       {schema && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       )}
