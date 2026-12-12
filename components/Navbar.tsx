@@ -325,7 +325,7 @@ export default function Navbar({ locale = "en" }: NavbarProps) {
           }`}
         >
           <Image
-            src="/images/logo-transparent.png"
+            src="/images/logo-we-buy-houses.png"
             alt="FAHOPROSO"
             width={290}
             height={70}

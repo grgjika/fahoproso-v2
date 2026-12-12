@@ -110,7 +110,7 @@ const organizationSchema = {
 
   logo: {
     "@type": "ImageObject",
-    url: "https://www.fahoproso.com/images/logo-transparent.png",
+    url: "https://www.fahoproso.com/images/logo-we-buy-houses.png",
   },
 
   image: "https://www.fahoproso.com/images/social-preview.jpg",

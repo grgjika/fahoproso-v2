@@ -108,7 +108,7 @@ export default function ExitIntentPopup() {
   const contactHref =
     locale === "en" ? "/contact" : `/${locale}/contact`;
 
-  const onContactPage = /^(\/(es|el|sq))?\/contact\/?$/.test(pathname);
+  const onContactPage = /^(\/(es|el|sq))?\/(contact|free-bible)\/?$/.test(pathname);
 
   useEffect(() => {
   if (onContactPage) return;

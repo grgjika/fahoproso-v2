@@ -519,7 +519,7 @@ export default function Contact({ locale = "en", asH1 = false }: ContactProps) {
                 htmlFor="lastName"
                 className="mb-2 block font-medium text-slate-700"
               >
-                {text.lastName}{" "}<span className="font-normal text-slate-500">{text.optional}</span>
+                {text.lastName}{" "}<span className="font-normal text-slate-600">{text.optional}</span>
               </label>
 
               <input
@@ -537,7 +537,7 @@ export default function Contact({ locale = "en", asH1 = false }: ContactProps) {
               htmlFor="email"
               className="mb-2 block font-medium text-slate-700"
             >
-              {text.emailAddress}{" "}<span className="font-normal text-slate-500">{text.optional}</span>
+              {text.emailAddress}{" "}<span className="font-normal text-slate-600">{text.optional}</span>
             </label>
 
             <input
@@ -583,7 +583,7 @@ export default function Contact({ locale = "en", asH1 = false }: ContactProps) {
               htmlFor="message"
               className="mb-2 block font-medium text-slate-700"
             >
-              {text.propertyDetails}{" "}<span className="font-normal text-slate-500">{text.optional}</span>
+              {text.propertyDetails}{" "}<span className="font-normal text-slate-600">{text.optional}</span>
             </label>
 
             <textarea

@@ -40,6 +40,13 @@ const entries: Entry[] = [
     en: ["Sell My House in Michigan", "statewide cash offer"],
   },
   {
+    path: "/free-bible",
+    en: ["Our Mission & Free Bible", "faith jesus christ bible free request mission christian"],
+    es: ["Nuestra Misión y Biblia Gratis", "fe jesucristo biblia gratis misión"],
+    el: ["Η Αποστολή μας και Δωρεάν Αγία Γραφή", "πίστη ιησούς χριστός αγία γραφή δωρεάν"],
+    sq: ["Misioni Ynë dhe Bibël Falas", "besim jezu krishti bibël falas misioni"],
+  },
+  {
     path: "/service-areas",
     en: ["Service Areas", "locations cities counties where"],
   },
